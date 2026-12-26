@@ -1,7 +1,7 @@
 {
   "name": "tate-collection",
   "title": "Tate Art Collection: Works and Artists",
-  "description": "More than half of the 69,000 works in Tate's collection are by one artist, J.M.W. Turner: about 38,000, most of them sketchbook pages. Tate's catalogue of works and artists as it stood in October 2014, with titles, dates, materials, sizes and how each work was acquired.",
+  "description": "In 2014, more than half of the 69,000 works in Tate's collection were by one artist, J.M.W. Turner: about 38,000, most of them sketchbook pages. Tate's catalogue of works and artists as it stood that October, with titles, dates, materials, sizes and how each work was acquired.",
   "status": "structured",
   "keywords": [
     "tate",
@@ -493,8 +493,8 @@
   "views": [
     {
       "name": "most-works",
-      "title": "Turner has about 38,000 works in Tate's collection; no other artist has more than 1,100",
-      "description": "Turner outnumbers the next nine artists together by nine to one. The contents of Turner's studio went to the nation, and Tate counts every page of his sketchbooks as a work, about 5,500 blank ones included. George Jones comes second with 1,046 works, ahead of Henry Moore with 623. Shown: the ten artists with most works in 2014.",
+      "title": "In 2014 Turner had about 38,000 works in Tate's collection; no other artist had more than 1,100",
+      "description": "Turner outnumbered the next nine artists together by nine to one. The contents of Turner's studio went to the nation, and Tate counts every page of his sketchbooks as a work, about 5,500 blank ones included. George Jones came second with 1,046 works, ahead of Henry Moore with 623. Shown: the ten artists with most works in 2014.",
       "resourceName": "top-artists",
       "specType": "plot",
       "spec": {
