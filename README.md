@@ -1,10 +1,10 @@
-More than half of the 69,000 works in Tate's collection are by one man. J.M.W. Turner has about 38,000, and the next artist, George Jones, has about 1,000. Tate, which runs the national collection of British art and of modern art in the UK, last updated this open catalogue of its works and artists in October 2014.
+In 2014, more than half of the 69,000 works in Tate's collection were by one man. J.M.W. Turner had about 38,000, and the next artist, George Jones, had about 1,000. Tate, which runs the national collection of British art and of modern art in the UK, last updated this open catalogue of its works and artists in October 2014.
 
 ## What stands out
 
-- **Turner's share is mostly paper.** The nation accepted the contents of his studio in 1856, and [Tate counts each page of his sketchbooks as a separate work](https://github.com/tategallery/collection/issues/16). About 5,500 of his entries are titled just "Blank" or "[blank]". Leave those out and he still has just over half of the collection.
+- **Turner's share was mostly paper.** The nation accepted the contents of his studio in 1856, and [Tate counts each page of his sketchbooks as a separate work](https://github.com/tategallery/collection/issues/16). About 5,500 of his entries are titled just "Blank" or "[blank]". Leave those out and he still had just over half of the collection.
 - **About one artist in seven is a woman.** Of the 3,416 artists whose gender is recorded, 521 are women. Among those born before 1850 it is about 4%; among those born in the 1960s and 1970s it is a third.
-- **Works by women are a growing part of what Tate acquires.** They were 7% of the works acquired in the 1970s, 8% in the 1980s, 11% in the 1990s, 15.5% in the 2000s and 22% in 2010 to 2013.
+- **Works by women were a growing part of what Tate acquired, up to 2013.** They were 7% of the works acquired in the 1970s, 8% in the 1980s, 11% in the 1990s, 15.5% in the 2000s and 22% in 2010 to 2013.
 - **Half of the artists were born in the UK.** Of the 3,040 with a recorded birthplace, about 1,500 were born there, some 450 of them in London. The United States comes next with about 340.
 
 ## Data
@@ -35,7 +35,7 @@ Main columns of the works files:
 
 ## Caveats
 
-- **This is the collection in October 2014.** Works acquired since are missing, and the last acquisitions listed are from 2013. Tate says it has no plans to update the data.
+- **This is the collection in October 2014, and it has grown since.** Works acquired from 2014 on are missing: the last acquisitions listed are from 2013. [Tate's 2025–26 accounts](https://www.tate.org.uk/documents/2469/Tate_Gallery_Annual_Report_and_Accounts_2025-26.pdf) give about 78,000 works, so Turner's share today is probably lower. Tate says it has no plans to update the data.
 - **A work is a catalogue entry, not a finished picture.** Sketchbook pages, prints from one set and blank sheets each count as one.
 - **Not everything listed under Turner is by him.** 1,459 of his 39,389 entries have another role, mostly prints made after his work. The figure of 38,000 and the top ten count only the role "artist". The top ten also leaves out 388 works by unnamed artists listed as "British (?) School".
 - **Height and width are corrected.** Tate's file has the two the wrong way round, as [Tate confirmed](https://github.com/tategallery/collection/issues/35), and drops the first number of some sizes. We read them again from `dimensions`, which gives height first. If a work has several parts or a frame, the columns hold the first size given. They are empty for about 2,800 works, nearly all of which have no height and width in the source.
