@@ -1,0 +1,594 @@
+{
+  "name": "tate-collection",
+  "title": "Tate Art Collection: Works and Artists",
+  "description": "More than half of the 69,000 works in Tate's collection are by one artist, J.M.W. Turner: about 38,000, most of them sketchbook pages. Tate's catalogue of works and artists as it stood in October 2014, with titles, dates, materials, sizes and how each work was acquired.",
+  "status": "structured",
+  "keywords": [
+    "tate",
+    "tate gallery",
+    "tate collection",
+    "art collection",
+    "museum collection data",
+    "artworks",
+    "artists",
+    "jmw turner",
+    "women artists",
+    "british art",
+    "modern art"
+  ],
+  "licenses": [
+    {
+      "name": "CC0-1.0",
+      "title": "Creative Commons Zero v1.0 Universal",
+      "path": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tate: collection metadata on GitHub",
+      "path": "https://github.com/tategallery/collection"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-26"
+  },
+  "resources": [
+    {
+      "name": "top-artists",
+      "path": "data/top-artists.csv",
+      "title": "The ten artists with most works",
+      "description": "Works each person made themselves (role \"artist\"). Works by unnamed artists of the \"British (?) School\" are left out",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "rank",
+            "type": "integer",
+            "description": "1 is the most"
+          },
+          {
+            "name": "artist",
+            "type": "string",
+            "description": "Artist, first name first"
+          },
+          {
+            "name": "artist_id",
+            "type": "integer",
+            "description": "Joins to artists.csv"
+          },
+          {
+            "name": "works",
+            "type": "integer",
+            "description": "Works listed with the role \"artist\""
+          }
+        ],
+        "primaryKey": [
+          "artist_id"
+        ]
+      }
+    },
+    {
+      "name": "women-by-decade",
+      "path": "data/women-by-decade.csv",
+      "title": "Works acquired each decade, by women and by men",
+      "description": "Counts works with the role \"artist\" by the recorded gender of the artist",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "decade",
+            "type": "string",
+            "description": "Decade the works entered the collection; the last covers 2010 to 2013 only"
+          },
+          {
+            "name": "decade_start",
+            "type": "year",
+            "description": "First year of the decade"
+          },
+          {
+            "name": "works_as_artist",
+            "type": "integer",
+            "description": "All works acquired in the decade with the role \"artist\", so not copies or prints made after an artist"
+          },
+          {
+            "name": "works_by_women",
+            "type": "integer",
+            "description": "Of those, works by a woman"
+          },
+          {
+            "name": "works_by_men",
+            "type": "integer",
+            "description": "Of those, works by a man"
+          },
+          {
+            "name": "works_gender_not_recorded",
+            "type": "integer",
+            "description": "Of those, works by a group, an unnamed artist or someone whose gender is not recorded"
+          },
+          {
+            "name": "women_share_pct",
+            "type": "number",
+            "description": "Works by women as a percentage of works by women and men"
+          }
+        ],
+        "primaryKey": [
+          "decade"
+        ]
+      }
+    },
+    {
+      "name": "artists",
+      "path": "data/artists.csv",
+      "title": "Artists",
+      "description": "One row per artist in Tate's artist file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "artist_id",
+            "type": "integer",
+            "description": "Tate's number for the artist. 0 is a real number (Edwin Austin Abbey)"
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "Name, surname first"
+          },
+          {
+            "name": "gender",
+            "type": "string",
+            "description": "As recorded by Tate; empty for groups, unnamed artists and some people",
+            "constraints": {
+              "enum": [
+                "male",
+                "female"
+              ]
+            }
+          },
+          {
+            "name": "dates",
+            "type": "string",
+            "description": "Dates as Tate writes them, such as \"1852–1911\", \"born 1930\" or \"active 1789–1802\""
+          },
+          {
+            "name": "birth_year",
+            "type": "year",
+            "description": "Year of birth; empty where Tate gives only years of activity, founding or a century, or the dates of two or more people"
+          },
+          {
+            "name": "death_year",
+            "type": "year",
+            "description": "Year of death; empty if living in 2014, not known, or not one person's"
+          },
+          {
+            "name": "place_of_birth",
+            "type": "string",
+            "description": "Place and country, many in the local language (Deutschland, Polska)"
+          },
+          {
+            "name": "place_of_death",
+            "type": "string",
+            "description": "Place and country, many in the local language"
+          },
+          {
+            "name": "works_listed",
+            "type": "integer",
+            "description": "Works in this dataset listed under the artist, in any role"
+          },
+          {
+            "name": "works_as_artist",
+            "type": "integer",
+            "description": "Of those, works with the role \"artist\""
+          },
+          {
+            "name": "url",
+            "type": "string",
+            "description": "The artist's page on Tate's website, as published in 2014"
+          }
+        ],
+        "primaryKey": [
+          "artist_id"
+        ]
+      }
+    },
+    {
+      "name": "works-other-artists",
+      "path": "data/works-other-artists.csv",
+      "title": "Works by everyone except Turner",
+      "description": "One row per work",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "accession_number",
+            "type": "string",
+            "description": "Tate's own number for the work, its unique identifier. Prefix D: Turner drawings and sketchbook pages; N: works once in the National Gallery collection; AR: ARTIST ROOMS, owned jointly with the National Galleries of Scotland",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Title. \"[title not known]\", \"[no title]\", \"Blank\" and \"[blank]\" are Tate's own entries",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "artist",
+            "type": "string",
+            "description": "Artist the work is listed under, surname first"
+          },
+          {
+            "name": "artist_id",
+            "type": "integer",
+            "description": "Tate's number for the artist; joins to artists.csv. 0 is a real number (Edwin Austin Abbey)"
+          },
+          {
+            "name": "artist_role",
+            "type": "string",
+            "description": "How the artist relates to the work: \"artist\" means they made it; \"after\" means someone else copied or engraved their work; also \"attributed to\", \"pupil of\" and others"
+          },
+          {
+            "name": "date_text",
+            "type": "string",
+            "description": "Date as Tate writes it, such as \"c.1830–41\" or \"date not known\""
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "First year of the date, as given by Tate; empty if not known"
+          },
+          {
+            "name": "acquisition_year",
+            "type": "year",
+            "description": "Year the work entered the collection"
+          },
+          {
+            "name": "medium",
+            "type": "string",
+            "description": "Materials and technique"
+          },
+          {
+            "name": "credit_line",
+            "type": "string",
+            "description": "How the work was acquired: bought, given, bequeathed, and by whom"
+          },
+          {
+            "name": "dimensions",
+            "type": "string",
+            "description": "Size as Tate writes it, height first; may also give the frame"
+          },
+          {
+            "name": "height_mm",
+            "type": "number",
+            "description": "Height in millimetres, from the first size in dimensions"
+          },
+          {
+            "name": "width_mm",
+            "type": "number",
+            "description": "Width in millimetres, from the first size in dimensions"
+          },
+          {
+            "name": "depth_mm",
+            "type": "number",
+            "description": "Depth in millimetres, for three-dimensional works"
+          },
+          {
+            "name": "url",
+            "type": "string",
+            "description": "The work's page on Tate's website, as published in 2014"
+          }
+        ],
+        "primaryKey": [
+          "accession_number"
+        ]
+      }
+    },
+    {
+      "name": "works-turner-before-1820",
+      "path": "data/works-turner-before-1820.csv",
+      "title": "Works listed under Turner, dated before 1820",
+      "description": "One row per work, sketchbook pages included",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "accession_number",
+            "type": "string",
+            "description": "Tate's own number for the work, its unique identifier. Prefix D: Turner drawings and sketchbook pages; N: works once in the National Gallery collection; AR: ARTIST ROOMS, owned jointly with the National Galleries of Scotland",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Title. \"[title not known]\", \"[no title]\", \"Blank\" and \"[blank]\" are Tate's own entries",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "artist",
+            "type": "string",
+            "description": "Artist the work is listed under, surname first"
+          },
+          {
+            "name": "artist_id",
+            "type": "integer",
+            "description": "Tate's number for the artist; joins to artists.csv. 0 is a real number (Edwin Austin Abbey)"
+          },
+          {
+            "name": "artist_role",
+            "type": "string",
+            "description": "How the artist relates to the work: \"artist\" means they made it; \"after\" means someone else copied or engraved their work; also \"attributed to\", \"pupil of\" and others"
+          },
+          {
+            "name": "date_text",
+            "type": "string",
+            "description": "Date as Tate writes it, such as \"c.1830–41\" or \"date not known\""
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "First year of the date, as given by Tate; empty if not known"
+          },
+          {
+            "name": "acquisition_year",
+            "type": "year",
+            "description": "Year the work entered the collection"
+          },
+          {
+            "name": "medium",
+            "type": "string",
+            "description": "Materials and technique"
+          },
+          {
+            "name": "credit_line",
+            "type": "string",
+            "description": "How the work was acquired: bought, given, bequeathed, and by whom"
+          },
+          {
+            "name": "dimensions",
+            "type": "string",
+            "description": "Size as Tate writes it, height first; may also give the frame"
+          },
+          {
+            "name": "height_mm",
+            "type": "number",
+            "description": "Height in millimetres, from the first size in dimensions"
+          },
+          {
+            "name": "width_mm",
+            "type": "number",
+            "description": "Width in millimetres, from the first size in dimensions"
+          },
+          {
+            "name": "depth_mm",
+            "type": "number",
+            "description": "Depth in millimetres, for three-dimensional works"
+          },
+          {
+            "name": "url",
+            "type": "string",
+            "description": "The work's page on Tate's website, as published in 2014"
+          }
+        ],
+        "primaryKey": [
+          "accession_number"
+        ]
+      }
+    },
+    {
+      "name": "works-turner-1820-on",
+      "path": "data/works-turner-1820-on.csv",
+      "title": "Works listed under Turner, dated 1820 or later, or undated",
+      "description": "One row per work, sketchbook pages included",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "accession_number",
+            "type": "string",
+            "description": "Tate's own number for the work, its unique identifier. Prefix D: Turner drawings and sketchbook pages; N: works once in the National Gallery collection; AR: ARTIST ROOMS, owned jointly with the National Galleries of Scotland",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Title. \"[title not known]\", \"[no title]\", \"Blank\" and \"[blank]\" are Tate's own entries",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "artist",
+            "type": "string",
+            "description": "Artist the work is listed under, surname first"
+          },
+          {
+            "name": "artist_id",
+            "type": "integer",
+            "description": "Tate's number for the artist; joins to artists.csv. 0 is a real number (Edwin Austin Abbey)"
+          },
+          {
+            "name": "artist_role",
+            "type": "string",
+            "description": "How the artist relates to the work: \"artist\" means they made it; \"after\" means someone else copied or engraved their work; also \"attributed to\", \"pupil of\" and others"
+          },
+          {
+            "name": "date_text",
+            "type": "string",
+            "description": "Date as Tate writes it, such as \"c.1830–41\" or \"date not known\""
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "First year of the date, as given by Tate; empty if not known"
+          },
+          {
+            "name": "acquisition_year",
+            "type": "year",
+            "description": "Year the work entered the collection"
+          },
+          {
+            "name": "medium",
+            "type": "string",
+            "description": "Materials and technique"
+          },
+          {
+            "name": "credit_line",
+            "type": "string",
+            "description": "How the work was acquired: bought, given, bequeathed, and by whom"
+          },
+          {
+            "name": "dimensions",
+            "type": "string",
+            "description": "Size as Tate writes it, height first; may also give the frame"
+          },
+          {
+            "name": "height_mm",
+            "type": "number",
+            "description": "Height in millimetres, from the first size in dimensions"
+          },
+          {
+            "name": "width_mm",
+            "type": "number",
+            "description": "Width in millimetres, from the first size in dimensions"
+          },
+          {
+            "name": "depth_mm",
+            "type": "number",
+            "description": "Depth in millimetres, for three-dimensional works"
+          },
+          {
+            "name": "url",
+            "type": "string",
+            "description": "The work's page on Tate's website, as published in 2014"
+          }
+        ],
+        "primaryKey": [
+          "accession_number"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "most-works",
+      "title": "Turner has about 38,000 works in Tate's collection; no other artist has more than 1,100",
+      "description": "Turner outnumbers the next nine artists together by nine to one. The contents of Turner's studio went to the nation, and Tate counts every page of his sketchbooks as a work, about 5,500 blank ones included. George Jones comes second with 1,046 works, ahead of Henry Moore with 623. Shown: the ten artists with most works in 2014.",
+      "resourceName": "top-artists",
+      "specType": "plot",
+      "spec": {
+        "height": 320,
+        "marginLeft": 125,
+        "x": {
+          "label": "Works in the collection, 2014",
+          "tickFormat": "~s",
+          "domain": [
+            0,
+            46000
+          ]
+        },
+        "y": {
+          "label": null,
+          "grid": false
+        },
+        "marks": [
+          {
+            "type": "barX",
+            "x": "works",
+            "y": "artist",
+            "fill": "#111827",
+            "sort": "works"
+          },
+          {
+            "type": "text",
+            "x": "works",
+            "y": "artist",
+            "text": "works",
+            "dx": 6,
+            "textAnchor": "start"
+          }
+        ]
+      }
+    },
+    {
+      "name": "works-by-women",
+      "title": "Works by women rose from 7% of those Tate acquired in the 1970s to 22% in 2010–13",
+      "description": "More than one in five works that entered the collection in 2010 to 2013 were by women, up from one in 15 in the 1970s. The share was under 3% up to and including the 1920s, reached 10% in the 1940s, then fell back. Counts works whose artist's gender is recorded, and leaves out copies and uncertain attributions.",
+      "resourceName": "women-by-decade",
+      "specType": "plot",
+      "spec": {
+        "height": 360,
+        "marginLeft": 75,
+        "filter": [
+          {
+            "field": "decade_start",
+            "gte": 1900
+          }
+        ],
+        "x": {
+          "label": "Works by women, % of works acquired",
+          "tickFormat": "d",
+          "domain": [
+            0,
+            27
+          ]
+        },
+        "y": {
+          "label": null,
+          "grid": false,
+          "domain": [
+            "1900s",
+            "1910s",
+            "1920s",
+            "1930s",
+            "1940s",
+            "1950s",
+            "1960s",
+            "1970s",
+            "1980s",
+            "1990s",
+            "2000s",
+            "2010–13"
+          ]
+        },
+        "marks": [
+          {
+            "type": "barX",
+            "x": "women_share_pct",
+            "y": "decade",
+            "fill": "#111827"
+          },
+          {
+            "type": "text",
+            "x": "women_share_pct",
+            "y": "decade",
+            "text": "women_share_pct",
+            "dx": 6,
+            "textAnchor": "start"
+          }
+        ]
+      }
+    }
+  ]
+}

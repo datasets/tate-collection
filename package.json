@@ -1,0 +1,1 @@
+{ "name": "tate-collection-build", "private": true, "description": "Build-only: parses the Tate CSVs. Not published.", "type": "module", "dependencies": { "csv-parse": "5.6.0" } }
